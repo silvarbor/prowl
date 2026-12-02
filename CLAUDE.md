@@ -86,8 +86,8 @@ This checkout is the Silvarbor fork of Prowl, `silvarbor/prowl`, forked from `on
 
 ### Change Store
 
-- The fork declares no Change Store: it holds no `spx/local/changes.md`.
-- The fork has no Product Tree.
+- Changes for the fork live in `silvarbor/changes`, Product `prowl`, as `spx/local/changes.md` declares.
+- The fork has no Product Tree. A Change names the repository files it touches by their paths from the repository root.
 
 ### Build
 
