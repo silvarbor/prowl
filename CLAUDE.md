@@ -129,6 +129,6 @@ Every session and the installed Prowl Debug share one volume, `/System/Volumes/D
 
 - Before a build, a test run or a new worktree, estimate what it writes and check `df -h /System/Volumes/Data`. Start it only when at least 50 GB stay free after it. A worktree takes about 240 MB, plus its own DerivedData of 0.9 to 1.2 GB outside the workspace.
 - Keep test stores small.
-- Once your work ends, remove the scratch copies, test stores and build outputs your session created, without asking, only with `trash` (`/usr/bin/trash`), never with `rm` or any other permanent delete.
+- Remove your own scratch copies, test stores and build outputs only with `trash` (`/usr/bin/trash`), never with `rm` or any other permanent delete.
 - The Trash stays on this volume; its space returns only when the Trash is emptied. Count it in the `df` check.
 - Remove nothing another session or the Operator created.
