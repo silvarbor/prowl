@@ -82,7 +82,7 @@ Every other skill is incompatible with methodology 4.0 unless your Product's par
 
 ## Product Part: Prowl fork
 
-This checkout is the Silvarbor fork of Prowl, `silvarbor/prowl`, forked from `onevcat/Prowl`. `AGENTS.md` is upstream's guide to this codebase, kept identical to upstream. Read it before changing code: it holds the build commands, the repository layout, the architecture, the code guidelines and the formatting rules. Where it names a pull-request target, a commit or branch habit, or a release step, the guide above and the lines below state the fork's.
+This checkout is the Silvarbor fork of Prowl, `silvarbor/prowl`, forked from `onevcat/Prowl`. `AGENTS.md` is upstream's guide to this codebase, and the fork changes nothing in it. Read it before changing code: it holds the build commands, the repository layout, the architecture, the code guidelines and the formatting rules. Where it names a pull-request target, a commit or branch habit, or a release step, the guide above and the lines below state the fork's.
 
 ### Change Store
 
@@ -101,14 +101,14 @@ Before a push, run `make check`, which formats the changed Swift files and runs 
 
 ### CI
 
-`.github/workflows/test.yml`, upstream's, runs on every pull request and on `main`: lint, format lint, the localization check, the script and CLI suites, then the app build and its tests.
+`.github/workflows/test.yml`, upstream's, runs on pull requests and on pushes to `main`: lint, format lint, the localization check, the script and CLI suites, then the app build and its tests. It skips a change whose every file is under `Mirror/iOS/`, `Mirror/Android/` or `docs-ai/`, matches `.github/workflows/mirror-*.yml`, or is `CHANGELOG.md`.
 
 Greptile reviews every pull request on `silvarbor/prowl`, and its findings are inline review comments. It posts no notification when a review ends, so read the checks and the inline comments about five minutes after each push. It does not always review a new push; ask for one with a `@greptileai review the latest commits` comment. Never conclude that a pull request has no feedback because one surface is empty.
 
 ### Merge path
 
 - A change to the product goes upstream. It gets a fork review pull request on `silvarbor/prowl` first, cut from `upstream/main`, and that pull request closes with a link once its upstream pull request opens.
-- Nothing goes upstream before the Operator reports the installed integration build tested and authorizes the pull request against `onevcat/Prowl`. Open and continue upstream pull requests with `contribute:open-upstream-pr` and `contribute:manage-upstream-pr`, and upstream issues with `contribute:open-upstream-issue` and `contribute:manage-upstream-issue`.
+- Open and continue upstream pull requests with `contribute:open-upstream-pr` and `contribute:manage-upstream-pr`, and upstream issues with `contribute:open-upstream-issue` and `contribute:manage-upstream-issue`.
 - A change for the fork alone, such as a guide or a CI fix, reaches fork `main` through a pull request by `/merge`.
 - Fork `main` takes upstream through `contribute:sync-fork`. `gh repo sync` refuses, because fork `main` carries the fork's own commits.
 - An integration branch `integration/<version>` merges the open fork review pull requests onto an upstream release, for the Operator's test build. It stays local.
