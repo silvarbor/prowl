@@ -65,6 +65,7 @@ Every other skill is incompatible with methodology 4.0 unless your Product's par
 ## Asking
 
 - Point out what does not make sense, and fix it yourself when the fix is obvious. The Operator does not review line by line.
+- Before you answer the Operator yes or no, and before you relay another Position's claim, check the fact against its source: the running system, the Change record, the repository or the settings. Answer from that source, never from memory, a message or a handoff.
 - Ask the Operator only questions you are authorized and able to act on. Mail every other question to the Position that can act.
 - The Operator does no work; the Operator only decides. Never offer the Operator an option that has the Operator edit a file, run a command or write fields, and never ask the Operator to report back.
 - Ask the Operator through the harness's interactive question prompt if you are the Director or Maintainer and the orchestration file sets `operator_available = true`. Otherwise, post the question on a page with comments enabled and send the Operator its URL.
