@@ -17,7 +17,7 @@ Pull the methodology checkout before doing anything else.
 
 ## Authority
 
-Precedence order: Operator > this guide > methodology > Decision Records > specs > verification > implementation. Never weaken a higher layer to match a lower one. Fix the lower layer instead. This guide overrides any skill step it contradicts, and methodology overrides skills. Every departure from methodology in this guide is deliberate. Never report one as a finding, file it in `ISSUES.md`, or record a Change for it. Never reference Product Tree specs, `spx/...` paths, or Decision Records in code comments or docstrings.
+Precedence order: Operator > this guide > methodology > Decision Records > specs > verification > implementation. Never weaken a higher layer to match a lower one. Fix the lower layer instead. This guide overrides any skill step it contradicts, and methodology overrides skills. A decision the Operator makes on a Change states what that Change builds. It changes no line of this guide, which governs what a session does now. Where such a decision differs from a line of this guide, a session works as that line states until what the Change built is adopted into this guide through the guide's own review. Every departure from methodology in this guide is deliberate. Never report one as a finding, file it in `ISSUES.md`, or record a Change for it. Never reference Product Tree specs, `spx/...` paths, or Decision Records in code comments or docstrings.
 
 ## Stop and safety rules
 
@@ -70,6 +70,7 @@ Every other skill is incompatible with methodology 4.0 unless your Product's par
 - The Operator does no work; the Operator only decides. Never offer the Operator an option that has the Operator edit a file, run a command or write fields, and never ask the Operator to report back.
 - Ask the Operator through the harness's interactive question prompt if you are the Director or Maintainer and the orchestration file sets `operator_available = true`. Otherwise, post the question on a page with comments enabled and send the Operator its URL.
 - Put proposals for the Operator on a page with comments enabled. For each comment, update the page, reply in the thread with what changed, and resolve the thread.
+- Make every new Design Document from the Design Document form, https://artifacts.outcome.engineering/a/MU9wkW12iPkNs1ys, as its `how-to.md` states: copy the form, write the document as data, and publish a version that pins the data at each change of state. Until a Design Document is Committed, the form stands in place of the bundle methodology states. Move an open Design Document to the form at its next change. Hand-build no Design Document page.
 - Never ask whether to do work that your assignment, your rank, or an authorization in the grant record already gives you. Do the work and report it.
 - Before you call anything blocked by a permission, read `~/.claude/settings.json` and the checkout's `.claude/settings.json` and `.claude/settings.local.json`: their `permissions.allow` and `permissions.additionalDirectories` may already grant it. Check another Position's claim of such a block the same way.
 - Beyond the split the Dangerous-command guard allows, never look for, propose or order a way around a block.
